@@ -1,0 +1,30 @@
+[home]
+other = "Home"
+[categories]
+other = "Categories"
+[tags]
+other = "Tags"
+[category]
+other = "Category"
+[tag]
+other = "Tag"
+[primaryNavigation]
+other = "Main navigation"
+[recentPosts]
+other = "Recent Posts"
+[noTerms]
+other = "No entries yet."
+[noPosts]
+other = "No posts yet."
+[previousPage]
+other = "Prev"
+[nextPage]
+other = "Next"
+[pagePosition]
+other = "{{ .Current }} / {{ .Total }} Page"
+[previousPost]
+other = "PREV"
+[nextPost]
+other = "NEXT"
+[backToPosts]
+other = "Back to article list"

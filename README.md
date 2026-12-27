@@ -114,6 +114,25 @@ also update the documented requirements and `theme.toml` as appropriate. Obtain
 Hugo's Linux amd64 extended archive checksum from its official release, and
 update the version and checksum together.
 
+## Categories, tags and language
+
+Use Hugo's built-in taxonomies in post front matter, for example:
+
+```toml
+categories = ["Development"]
+tags = ["Hugo", "CSS"]
+```
+
+The main navigation links to the category and tag indexes. Categories are
+ordered by post count and tags alphabetically, with counts and links to paginated
+post lists. Each post and list entry links to its assigned terms; empty metadata
+is omitted. If Hugo's taxonomy or term kinds are disabled, the corresponding
+navigation and links are omitted. Existing post URLs remain unchanged.
+
+Set `defaultContentLanguage = "ja"` for Japanese theme navigation and post-list
+labels; English is the default. The theme uses Hugo's standard i18n files, which
+can be overridden in the consuming site.
+
 ## Customization
 
 - To customize a consuming site without Node.js, add plain CSS to `assets/css/custom.css` in the site root. It is optional and loaded after the theme and syntax-highlighting styles. Hugo fingerprints it in production.

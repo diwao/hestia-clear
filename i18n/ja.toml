@@ -1,0 +1,30 @@
+[home]
+other = "ホーム"
+[categories]
+other = "カテゴリ"
+[tags]
+other = "タグ"
+[category]
+other = "カテゴリ"
+[tag]
+other = "タグ"
+[primaryNavigation]
+other = "メインナビゲーション"
+[recentPosts]
+other = "最近の投稿"
+[noTerms]
+other = "まだ登録されていません。"
+[noPosts]
+other = "まだ記事がありません。"
+[previousPage]
+other = "前へ"
+[nextPage]
+other = "次へ"
+[pagePosition]
+other = "{{ .Current }} / {{ .Total }} ページ"
+[previousPost]
+other = "前の記事"
+[nextPost]
+other = "次の記事"
+[backToPosts]
+other = "記事一覧へ戻る"

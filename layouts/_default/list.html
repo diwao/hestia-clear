@@ -5,10 +5,22 @@
     <div id="wrap" class="wrap">
       {{ partial "header" . }}
       <main class="main">
+        {{ if eq .Kind "taxonomy" }}
         <section class="articles">
-          <h2>Recent Post</h2>
+          <h1 class="articles__heading">{{ if in (slice "categories" "tags") .Data.Plural }}{{ i18n .Data.Plural }}{{ else }}{{ .Title }}{{ end }}</h1>
+          {{ partial "taxonomy-terms" . }}
+        </section>
+        {{ else }}
+        <section class="articles">
+          {{ if .IsHome }}
+          <h2 class="articles__heading">{{ i18n "recentPosts" }}</h2>
+          {{ else }}
+          <h1 class="articles__heading">{{ if and (eq .Kind "term") (in (slice "category" "tag") .Data.Singular) }}{{ i18n .Data.Singular }}: {{ end }}{{ .Title }}</h1>
+          {{ end }}
           <div class="articles__grid">
-            {{ range .Paginator.Pages }} {{ .Render "li" }} {{ end }}
+            {{ range .Paginator.Pages }} {{ .Render "li" }} {{ else }}
+            <p class="list-empty">{{ i18n "noPosts" }}</p>
+            {{ end }}
           </div>
         </section>
         {{ if or (.Paginator.HasPrev) (.Paginator.HasNext) }}
@@ -17,20 +29,21 @@
           <a
             class="pagination__link pagination__link--prev"
             href="{{ .Paginator.Prev.URL }}"
-            >&lt; Prev</a
+            >&lt; {{ i18n "previousPage" }}</a
           >
           {{ end }}
           <span class="pagination__current"
-            >{{ .Paginator.PageNumber}} / {{ .Paginator.TotalPages }} Page</span
+            >{{ i18n "pagePosition" (dict "Current" .Paginator.PageNumber "Total" .Paginator.TotalPages) }}</span
           >
           {{ if .Paginator.HasNext }}
           <a
             class="pagination__link pagination__link--next"
             href="{{ .Paginator.Next.URL }}"
-            >Next &gt;</a
+            >{{ i18n "nextPage" }} &gt;</a
           >
           {{ end }}
         </nav>
+        {{ end }}
         {{ end }}
       </main>
       {{ partial "footer" . }}
