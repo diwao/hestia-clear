@@ -6,6 +6,7 @@
   <div class="site-title"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></div>
   {{ end }}
   <p class="site-desc">{{ .Site.Params.description }}</p>
+  {{ partial "navigation" . }}
   {{ if .Site.Params.googlecustomsearch }}
   <div class="search">
     <gcse:searchbox-only></gcse:searchbox-only>

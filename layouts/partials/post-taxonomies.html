@@ -1,0 +1,20 @@
+{{ $categories := .GetTerms "categories" }}
+{{ $tags := .GetTerms "tags" }}
+{{ if or $categories $tags }}
+<div class="post-meta">
+  {{ with $categories }}
+  <ul class="post-meta__categories" aria-label="{{ i18n "categories" }}">
+    {{ range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+  {{ with $tags }}
+  <ul class="post-meta__tags" aria-label="{{ i18n "tags" }}">
+    {{ range . }}
+    <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</div>
+{{ end }}

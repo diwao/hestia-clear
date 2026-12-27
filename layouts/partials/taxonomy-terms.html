@@ -1,0 +1,19 @@
+{{ $plural := .Data.Plural }}
+{{ $terms := .Data.Terms.Alphabetical }}
+{{ if eq $plural "categories" }}
+  {{ $terms = .Data.Terms.ByCount }}
+{{ end }}
+{{ with $terms }}
+<ul class="taxonomy-list">
+  {{ range . }}
+  <li>
+    <a href="{{ .Page.RelPermalink }}">
+      <span>{{ .Page.LinkTitle }}</span>
+      <span class="taxonomy-list__count">{{ .Count }}</span>
+    </a>
+  </li>
+  {{ end }}
+</ul>
+{{ else }}
+<p class="list-empty">{{ i18n "noTerms" }}</p>
+{{ end }}

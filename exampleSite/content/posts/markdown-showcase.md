@@ -3,7 +3,7 @@ title = "Markdown Showcase"
 date = 2026-05-02T10:30:00+09:00
 description = "A sample post that exercises common Markdown elements."
 tags = ["markdown", "writing"]
-categories = ["demo"]
+categories = ["demo", "writing"]
 image = ""
 +++
 
