@@ -48,7 +48,7 @@
   <meta name="twitter:image:src" content="{{ . }}" />
   {{ end }}
   <link rel="shortcut icon" href="{{ "image/theme/favicon.ico" | relURL }}" />
-  {{ $tailwind := resources.Get "css/main.css" | css.PostCSS }}
+  {{ $tailwind := resources.Get "css/hestia.css" }}
   {{ if hugo.IsProduction }} {{ $tailwind = $tailwind | minify | fingerprint "sha384" }}
   <link
     rel="stylesheet"
@@ -60,6 +60,14 @@
   <link rel="stylesheet" href="{{ $tailwind.RelPermalink }}" />
   {{ end }}
   <link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}" />
+  {{ with resources.Get "css/custom.css" }}
+    {{ if hugo.IsProduction }}
+      {{ $custom := . | minify | fingerprint "sha384" }}
+      <link rel="stylesheet" href="{{ $custom.RelPermalink }}" integrity="{{ $custom.Data.Integrity }}" crossorigin="anonymous" />
+    {{ else }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" />
+    {{ end }}
+  {{ end }}
   <link
     rel="alternate"
     href="{{ .Site.BaseURL }}index.xml"

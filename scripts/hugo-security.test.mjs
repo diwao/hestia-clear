@@ -1,21 +1,25 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const executable = process.platform === 'win32' ? 'hugo.exe' : 'hugo';
+const hugo = process.env.PATH.split(path.delimiter)
+  .map(directory => path.resolve(directory, executable))
+  .find(candidate => existsSync(candidate));
+assert.ok(hugo, 'Hugo must be installed to run the distribution tests');
 
 test('Hugo escapes code-fence lineAnchors in development and production builds', () => {
   const temporary = mkdtempSync(path.join(tmpdir(), 'hestia-hugo-security-'));
   const project = path.join(temporary, 'hestia-clear');
   try {
     mkdirSync(project);
-    // Copy dependencies too: a symlink outside the project would cross Hugo's sandbox.
-    for (const entry of ['assets', 'layouts', 'static', 'exampleSite', 'node_modules',
-      'package.json', 'postcss.config.cjs', 'tailwind.config.cjs', 'theme.toml']) {
+    // Copy only files needed by an installed theme; no Node toolchain/configuration.
+    for (const entry of ['assets', 'layouts', 'static', 'exampleSite', 'theme.toml']) {
       cpSync(path.join(root, entry), path.join(project, entry), {
         recursive: true,
         verbatimSymlinks: true,
@@ -23,6 +27,8 @@ test('Hugo escapes code-fence lineAnchors in development and production builds',
           !['public', 'resources', '.hugo_build.lock'].includes(path.basename(source)),
       });
     }
+    const emptyPath = path.join(temporary, 'empty-path');
+    mkdirSync(emptyPath);
     writeFileSync(path.join(project, 'exampleSite/content/posts/security-probe.md'), `+++\ntitle = 'Security probe'\n+++\n\n` +
       '```go {lineNos=true anchorLineNos=true lineAnchors="z\\"><script>alert(8675309)</script>"}\nfunc main() {}\n```\n');
 
@@ -32,12 +38,12 @@ test('Hugo escapes code-fence lineAnchors in development and production builds',
         '--cacheDir', path.join(project, '.hugo_cache'), '--destination', destination,
         '--environment', production ? 'production' : 'development'];
       if (production) args.push('--gc', '--minify');
-      const result = spawnSync('hugo', args, {
+      const result = spawnSync(hugo, args, {
         cwd: project,
         encoding: 'utf8',
         env: {
           ...process.env,
-          PATH: `${path.join(project, 'node_modules/.bin')}${path.delimiter}${process.env.PATH}`,
+          PATH: emptyPath,
         },
       });
       assert.equal(result.status, 0, result.error?.message || result.stderr || result.stdout);

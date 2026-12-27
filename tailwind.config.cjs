@@ -6,7 +6,8 @@ module.exports = {
     files: [
       "./layouts/**/*.{html,xml}",
       "./exampleSite/content/**/*.{md,html}",
-      "./assets/**/*.{js,ts,css}",
+      "./assets/**/*.{js,ts}",
+      "./assets/css/main.css", // source only; never scan the generated hestia.css
       "./static/js/**/*.{js,ts}",
     ],
   },
