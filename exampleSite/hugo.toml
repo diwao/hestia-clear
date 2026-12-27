@@ -1,5 +1,5 @@
 baseURL = "http://localhost:1313/"
-title = "Hestia Clear Demo"
+title = "Hestia Clear"
 locale = "en-US"
 defaultContentLanguage = "en"
 theme = "hestia-clear"
@@ -8,14 +8,14 @@ theme = "hestia-clear"
   pagerSize = 12
 
 [params]
-  description = "A clean, minimal Hugo blog theme built with Tailwind CSS and Hugo Pipes."
+  description = "A minimal Hugo theme for personal blogs and technical writing."
   keywords = "hugo, theme, blog, tailwind, minimal"
   localeOgp = "en_US"
   favicon = "image/theme/favicon.svg"
 
 [params.author]
   name = "Sample Author"
-  profile = "A sample author profile for previewing the theme footer, avatar, and social links."
+  profile = "A sample profile for Hestia Clear. Write about the things you make, learn, and discover."
   image = "image/demo-author.svg"
 
 [[params.socialLinks]]
