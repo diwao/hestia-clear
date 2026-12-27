@@ -1,6 +1,6 @@
 # hestia-clear
 
-Hestia Clear is a clean, minimal Hugo blog theme built with Tailwind CSS, Hugo Pipes, and PostCSS.
+Hestia Clear is a clean, minimal Hugo blog theme with a precompiled stylesheet and Hugo-powered syntax highlighting.
 
 ## Requirements
 
@@ -137,7 +137,79 @@ can be overridden in the consuming site.
 
 - To customize a consuming site without Node.js, add plain CSS to `assets/css/custom.css` in the site root. It is optional and loaded after the theme and syntax-highlighting styles. Hugo fingerprints it in production.
 - Contributors can adjust Tailwind settings or component styles in `assets/css/main.css` and regenerate the distributed stylesheet.
-- Author profile, social links, OGP locale, favicon, share images, and a GA4 measurement ID via `googleanalytics` can be configured from the consuming Hugo site's params and static assets.
+### Optional site settings
+
+A minimal site needs only its title and base URL. No author profile, social
+accounts, third-party tracking, or share image are required.
+
+```toml
+[params]
+description = "A personal blog"
+favicon = "images/favicon.ico"    # optional; the theme has a neutral SVG favicon
+ogImage = "images/share.png"      # optional default for pages without an image
+localeOgp = "en_US"               # optional override
+github = "your-github-username"  # optional
+x = "your-x-username"            # optional; legacy twitter is still supported
+facebook = "your-facebook-name"  # optional
+# googleanalytics = "G-XXXXXXXXXX"
+# googlecustomsearch = "YOUR_SEARCH_ENGINE_ID"
+
+[params.author]
+name = "Your name"
+profile = "A brief profile"
+image = "images/author.png"       # optional; no default personal avatar
+
+[[params.socialLinks]]
+label = "Personal website"
+url = "https://example.com/"
+
+[[params.socialLinks]]
+label = "Email"
+url = "mailto:hello@example.com"
+```
+
+Use paths relative to the site's `static/` directory for local assets so
+subdirectory deployments work. Absolute HTTP(S) image URLs also work. A post's
+`image` front matter overrides the default share image. Use PNG or JPEG for
+share cards. Without either image, the theme omits image metadata.
+
+Only configured author fields and social links are rendered. Without author
+fields, the author section is hidden; configured links can appear on their own.
+If neither is configured, the footer is omitted. Custom links accept HTTP(S)
+and mailto URLs. The old `twitter` parameter is retained and points to X; if
+both `x` and `twitter` are set, `x` wins. Google Analytics and Programmable
+Search stay inactive unless configured.
+
+### Color customization without Tailwind or Node.js
+
+Set the following CSS custom properties in your site's
+`assets/css/custom.css` (space-separated RGB channels, not hex values):
+
+```css
+:root {
+  --hestia-primary: 15 23 42;
+  --hestia-primary-foreground: 255 255 255;
+  --hestia-link: 50 115 220;
+  --hestia-background: 255 255 255;
+  --hestia-footer-background: 15 23 42;
+}
+```
+
+These control the accent/navigation/button color, button text, links, page
+background, and footer background respectively. Other shades and code syntax
+colors can be overridden with ordinary CSS; keep sufficient contrast when
+customizing. The defaults preserve the original light palette.
+
+### Upgrading from the personal-image defaults
+
+The theme no longer ships a personal avatar, favicon, or OGP image. If a
+previous installation relied on the old `image/theme/author.png`,
+`image/theme/favicon.ico` or `image/theme/og.png`, copy the files from the
+previous pinned theme into your site's `static/image/theme/` before upgrading,
+and set `params.author.image`, `params.favicon`, and `params.ogImage` as needed.
+Keep the existing file paths if you want to preserve old published image URLs.
+The neutral SVG favicon is used only when no custom favicon is configured.
+For Japanese theme UI set `defaultContentLanguage = "ja"`.
 
 ## License
 

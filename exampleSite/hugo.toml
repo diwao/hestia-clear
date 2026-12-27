@@ -11,14 +11,20 @@ theme = "hestia-clear"
   description = "A clean, minimal Hugo blog theme built with Tailwind CSS and Hugo Pipes."
   keywords = "hugo, theme, blog, tailwind, minimal"
   localeOgp = "en_US"
-  github = "diwao"
-  twitter = "_diwao"
-  facebook = "diwao"
+  favicon = "image/theme/favicon.svg"
 
 [params.author]
-  name = "Hestia Clear"
+  name = "Sample Author"
   profile = "A sample author profile for previewing the theme footer, avatar, and social links."
-  image = "image/theme/author.png"
+  image = "image/demo-author.svg"
+
+[[params.socialLinks]]
+  label = "Theme repository"
+  url = "https://github.com/diwao/hestia-clear"
+
+[[params.socialLinks]]
+  label = "Hugo documentation"
+  url = "https://gohugo.io/"
 
 [markup]
   [markup.highlight]

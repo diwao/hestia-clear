@@ -28,3 +28,11 @@ other = "PREV"
 other = "NEXT"
 [backToPosts]
 other = "Back to article list"
+[author]
+other = "Author"
+[socialLinks]
+other = "Social links"
+[notFoundTitle]
+other = "404 Page not found."
+[notFoundMessage]
+other = "The page you are looking for could not be found. Please check the URL and try again."

@@ -3,8 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --hestia-primary: 15 23 42;
+    --hestia-primary-foreground: 255 255 255;
+    --hestia-link: 50 115 220;
+    --hestia-background: 255 255 255;
+    --hestia-footer-background: 15 23 42;
+  }
+
   body {
-    @apply min-h-screen bg-white font-sans text-slate-800 antialiased;
+    @apply min-h-screen bg-page font-sans text-slate-800 antialiased;
   }
 
   a {
@@ -164,7 +172,7 @@
   }
 
   .footer {
-    @apply mt-16 bg-slate-900 py-12 text-center text-slate-100;
+    @apply mt-16 bg-footer py-12 text-center text-slate-100;
   }
 
   .footer small {
@@ -204,19 +212,15 @@
   }
 
   .author__links {
-    @apply mt-4 flex items-center gap-3;
+    @apply mt-4 flex flex-wrap items-center gap-3;
   }
 
   .author__links a {
-    @apply text-white;
+    @apply inline-block rounded-full border border-slate-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
   }
 
-  .author__links li {
-    @apply h-12 w-12;
-  }
-
-  .author__links svg {
-    @apply h-full w-full transition-transform duration-500 ease-out;
+  .footer > .author > nav .author__links {
+    @apply mt-0;
   }
 
   .post {
@@ -301,6 +305,6 @@
   }
 
   .post-nav-back .button-link {
-    @apply inline-flex items-center rounded-full bg-primary px-6 py-2 text-sm font-semibold text-white shadow transition hover:bg-primary/90 hover:text-white/90;
+    @apply inline-flex items-center rounded-full bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground shadow transition hover:bg-primary/90 hover:text-primary-foreground/90;
   }
 }
