@@ -80,7 +80,7 @@ source, run `npm run css:watch` in a second terminal.
 - **Verify:** `npm run css:check` checks that regenerated CSS matches the
   committed artifact without modifying it.
 - **Build example:** `npm run build` regenerates CSS and runs Hugo.
-- **Test:** `npm test` checks standalone distribution and the Hugo XSS
+- **Test:** `npm test` checks standalone distribution, RSS and accessible markup, and the Hugo XSS
   regression. The consuming-site builds run without access to Node tools.
 
 The lockfile and npm overrides are for contributors, not consuming sites.
@@ -92,7 +92,7 @@ The `Security and build` GitHub Actions workflow runs on pull requests and
 pushes to `dev` and `main`, on manual dispatch, and every Monday at 09:00 JST.
 It installs the Node.js version from `.nvmrc`, runs a full npm dependency audit
 (including development dependencies), and independently checks generated CSS freshness, builds the example site,
-and runs distribution and XSS regression tests with Hugo v0.168.0. Any reported npm
+and runs distribution, RSS, accessible markup and XSS regression tests with Hugo v0.168.0. Any reported npm
 vulnerability fails the audit job. Install scripts are disabled during CI installs.
 
 Pull requests run with a read-only repository token, without persisted Git
@@ -133,10 +133,52 @@ Set `defaultContentLanguage = "ja"` for Japanese theme navigation and post-list
 labels; English is the default. The theme uses Hugo's standard i18n files, which
 can be overridden in the consuming site.
 
+## RSS
+
+The main and post-section RSS feeds contain each article's summary in
+`description` and its full rendered HTML in `content:encoded`. RSS readers
+that support the full-content field can display the whole article without
+opening the website. Quoted and unquoted `href` and `src` links in rendered
+article HTML are resolved against the article URL for use in feed readers.
+
+Only regular pages in Hugo's main content sections are included; standalone
+pages such as About and taxonomy-index entries are excluded. Individual term
+feeds contain matching articles. Hugo infers the main section from the largest
+content section; specify it explicitly for sites with multiple sections:
+
+```toml
+mainSections = ["posts"]
+
+[services.rss]
+limit = 20 # -1 (default): all published articles
+```
+
+Use Hugo's `disableKinds = ["RSS"]` to disable feeds completely. A site's own
+RSS template can override the theme template.
+
 ## Customization
 
 - To customize a consuming site without Node.js, add plain CSS to `assets/css/custom.css` in the site root. It is optional and loaded after the theme and syntax-highlighting styles. Hugo fingerprints it in production.
 - Contributors can adjust Tailwind settings or component styles in `assets/css/main.css` and regenerate the distributed stylesheet.
+### Syntax highlighting
+
+Fenced Markdown code blocks use the bundled light GitHub-style Chroma
+stylesheet by default, without needing to configure the consuming site.
+To use Hugo's own highlighting configuration instead, opt in:
+
+```toml
+[params]
+useHugoHighlightSettings = true
+
+[markup.highlight]
+noClasses = true
+style = "monokai"
+```
+
+When using `noClasses = false`, the bundled stylesheet supplies the colors;
+override `static/css/chroma.css` in the consuming site to use a different
+class-based color scheme. Consumers can also override the render hook.
+
 ### Optional site settings
 
 A minimal site needs only its title and base URL. No author profile, social

@@ -1,0 +1,7 @@
+{{- /* Theme defaults do not merge Hugo's markup configuration into a consumer.
+     Use the shipped Chroma stylesheet unless the consumer opts into its own settings. */ -}}
+{{- if site.Params.useHugoHighlightSettings -}}
+  {{- (transform.HighlightCodeBlock .).Wrapped -}}
+{{- else -}}
+  {{- (transform.HighlightCodeBlock . (dict "noClasses" false "style" "github")).Wrapped -}}
+{{- end -}}

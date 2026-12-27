@@ -36,3 +36,5 @@ other = "SNS・関連リンク"
 other = "404 ページが見つかりません。"
 [notFoundMessage]
 other = "お探しのページが見つかりませんでした。URLを確認して、もう一度お試しください。"
+[scrollableTable]
+other = "横にスクロールできる表"

@@ -19,7 +19,7 @@ test('Hugo escapes code-fence lineAnchors in development and production builds',
   try {
     mkdirSync(project);
     // Copy only files needed by an installed theme; no Node toolchain/configuration.
-    for (const entry of ['assets', 'layouts', 'i18n', 'static', 'exampleSite', 'theme.toml']) {
+    for (const entry of ['assets', 'layouts', 'i18n', 'static', 'exampleSite', 'theme.toml', 'hugo.toml']) {
       cpSync(path.join(root, entry), path.join(project, entry), {
         recursive: true,
         verbatimSymlinks: true,

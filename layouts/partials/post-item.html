@@ -1,0 +1,9 @@
+<article class="post-item">
+  <time class="post-item__date" datetime="{{ .page.Date.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}">{{ .page.Date.Format "2006.01.02" }}</time>
+  <div class="post-item__body">
+    <a class="post-item__link group" href="{{ .page.Permalink }}">
+      {{ if eq .headingLevel 2 }}<h2 class="post-item__title">{{ .page.Title }}</h2>{{ else }}<h3 class="post-item__title">{{ .page.Title }}</h3>{{ end }}
+    </a>
+    {{ partial "post-taxonomies" .page }}
+  </div>
+</article>
