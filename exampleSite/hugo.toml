@@ -27,8 +27,3 @@ theme = "hestia-clear"
     lineNos = false
     noClasses = false
     style = "github"
-
-[security]
-  [security.node.permissions]
-    # Tailwind scans these theme directories outside the example site's root.
-    allowRead = [".", "../layouts", "../static/js"]
