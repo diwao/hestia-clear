@@ -18,7 +18,8 @@
           <h1 class="articles__heading">{{ if and (eq .Kind "term") (in (slice "category" "tag") .Data.Singular) }}{{ i18n .Data.Singular }}: {{ end }}{{ .Title }}</h1>
           {{ end }}
           <div class="articles__grid">
-            {{ range .Paginator.Pages }} {{ .Render "li" }} {{ else }}
+            {{ $headingLevel := cond .IsHome 3 2 }}
+            {{ range .Paginator.Pages }} {{ partial "post-item" (dict "page" . "headingLevel" $headingLevel) }} {{ else }}
             <p class="list-empty">{{ i18n "noPosts" }}</p>
             {{ end }}
           </div>

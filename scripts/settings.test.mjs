@@ -21,7 +21,7 @@ test('Generic defaults and optional author, social, metadata and color settings 
     const emptyPath = path.join(temporary, 'empty-path');
     mkdirSync(theme, { recursive: true });
     mkdirSync(emptyPath);
-    for (const entry of ['assets', 'layouts', 'i18n', 'static', 'theme.toml']) {
+    for (const entry of ['assets', 'layouts', 'i18n', 'static', 'theme.toml', 'hugo.toml']) {
       cpSync(path.join(root, entry), path.join(theme, entry), { recursive: true });
     }
     mkdirSync(path.join(site, 'content/posts'), { recursive: true });

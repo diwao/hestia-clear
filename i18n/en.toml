@@ -36,3 +36,5 @@ other = "Social links"
 other = "404 Page not found."
 [notFoundMessage]
 other = "The page you are looking for could not be found. Please check the URL and try again."
+[scrollableTable]
+other = "Scrollable table"

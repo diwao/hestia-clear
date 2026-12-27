@@ -71,10 +71,7 @@
       <link rel="stylesheet" href="{{ .RelPermalink }}" />
     {{ end }}
   {{ end }}
-  <link
-    rel="alternate"
-    href="{{ .Site.BaseURL }}index.xml"
-    type="application/rss+xml"
-    title="{{ .Site.Title }}"
-  />
+  {{ with .Site.Home.OutputFormats.Get "RSS" }}
+  <link rel="alternate" href="{{ .Permalink }}" type="application/rss+xml" title="{{ site.Title }}" />
+  {{ end }}
 </head>

@@ -22,7 +22,7 @@ test('A fresh Hugo site builds the distributed theme with no Node tools or sourc
     const emptyPath = path.join(temporary, 'empty-path');
     mkdirSync(theme, { recursive: true });
     mkdirSync(emptyPath);
-    for (const entry of ['assets', 'layouts', 'i18n', 'static', 'archetypes', 'theme.toml']) {
+    for (const entry of ['assets', 'layouts', 'i18n', 'static', 'archetypes', 'theme.toml', 'hugo.toml']) {
       cpSync(path.join(root, entry), path.join(theme, entry), { recursive: true });
     }
     // The original Tailwind source is not needed to render a consuming site.
