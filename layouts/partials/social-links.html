@@ -1,0 +1,11 @@
+{{ with . }}
+<nav aria-label="{{ i18n "socialLinks" }}">
+  <ul class="author__links">
+    {{ range . }}
+    <li>
+      <a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a>
+    </li>
+    {{ end }}
+  </ul>
+</nav>
+{{ end }}

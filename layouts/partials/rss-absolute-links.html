@@ -1,0 +1,25 @@
+{{- /* Rewrite href/src attributes in actual HTML tags, not escaped code examples.
+     Resolve URLs against the article URL, including root, page-relative and fragment links. */ -}}
+{{- $html := string .html -}}
+{{- $base := urls.Parse .page.Permalink -}}
+{{- range findRE `(?is)<[a-z][a-z0-9:-]*(?:[^<>"']|"[^"]*"|'[^']*')*>` $html -}}
+  {{- $tag := . -}}
+  {{- $updated := $tag -}}
+  {{- range $attributeMatch := findRESubmatch `(?i)(\s+([a-z_:][-a-z0-9_:.]*)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))` $tag -}}
+    {{- if in (slice "href" "src") (lower (index . 2)) -}}
+      {{- $raw := default (index . 5) (default (index . 4) (index . 3)) -}}
+      {{- $url := strings.TrimSpace (htmlUnescape $raw) -}}
+      {{- if and $url (not (findRE `(?i)^[a-z][a-z0-9+.-]*:` $url)) -}}
+        {{- with try (urls.Parse $url) -}}
+          {{- if not .Err -}}
+            {{- $resolved := $base.ResolveReference .Value -}}
+            {{- $attribute := printf "%s\"%s\"" (index $attributeMatch 1) (htmlEscape (string $resolved)) -}}
+            {{- $updated = replace $updated (index $attributeMatch 0) $attribute -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne $updated $tag -}}{{- $html = replace $html $tag $updated -}}{{- end -}}
+{{- end -}}
+{{- return $html -}}

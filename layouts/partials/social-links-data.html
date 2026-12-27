@@ -1,0 +1,21 @@
+{{- $links := slice -}}
+{{- $params := .Site.Params -}}
+{{- with $params.github -}}
+  {{- $links = $links | append (dict "label" "GitHub" "url" (printf "https://github.com/%s" (strings.TrimPrefix "@" . | urlquery))) -}}
+{{- end -}}
+{{- with default $params.twitter $params.x -}}
+  {{- $links = $links | append (dict "label" "X" "url" (printf "https://x.com/%s" (strings.TrimPrefix "@" . | urlquery))) -}}
+{{- end -}}
+{{- with $params.facebook -}}
+  {{- $links = $links | append (dict "label" "Facebook" "url" (printf "https://www.facebook.com/%s" (strings.TrimPrefix "@" . | urlquery))) -}}
+{{- end -}}
+{{- range $params.socialLinks -}}
+  {{- $label := .label -}}
+  {{- $url := .url -}}
+  {{- if and $label $url -}}
+    {{- if or (hasPrefix $url "https://") (hasPrefix $url "http://") (hasPrefix $url "mailto:") -}}
+      {{- $links = $links | append (dict "label" $label "url" $url) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $links -}}

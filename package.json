@@ -1,13 +1,17 @@
 {
   "name": "hestia-clear",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A clean, minimal Hugo blog theme built with Tailwind CSS.",
   "engines": {
     "node": ">=24.22.1 <25"
   },
   "scripts": {
-    "dev": "hugo server -D --source exampleSite --themesDir ../.. --cacheDir \"$PWD/.hugo_cache\"",
-    "build": "hugo --gc --minify --source exampleSite --themesDir ../.. --cacheDir \"$PWD/.hugo_cache\""
+    "css:build": "node scripts/build-css.mjs",
+    "css:check": "node scripts/build-css.mjs --check",
+    "css:watch": "postcss assets/css/main.css --no-map --output assets/css/hestia.css --watch",
+    "dev": "npm run css:build && hugo server -D --source exampleSite --themesDir ../.. --cacheDir \"$PWD/.hugo_cache\"",
+    "build": "npm run css:build && hugo --gc --minify --source exampleSite --themesDir ../.. --cacheDir \"$PWD/.hugo_cache\"",
+    "test": "node --test scripts/*.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -28,7 +32,7 @@
   },
   "overrides": {
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "^6.1.5"
+      "postcss-selector-parser": "^6.1.6"
     }
   }
 }

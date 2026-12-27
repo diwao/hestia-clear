@@ -5,14 +5,12 @@
     <div id="wrap" class="wrap">
       {{ partial "header" . }}
       <main class="main">
-        <h2>404 Page not found.</h2>
+        <h1 class="articles__heading">{{ i18n "notFoundTitle" }}</h1>
         <p>
-          The page you are looking for could not be found. The URL you entered
-          may be incorrect or the page may have been deleted.
+          {{ i18n "notFoundMessage" }}
         </p>
         <p>
-          Please check the URL and try reloading, or return to the
-          <a href="{{ .Site.Home.RelPermalink }}">top page</a>.
+          <a href="{{ .Site.Home.RelPermalink }}">{{ i18n "backToPosts" }}</a>
         </p>
       </main>
     </div>

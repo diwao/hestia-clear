@@ -6,7 +6,8 @@ module.exports = {
     files: [
       "./layouts/**/*.{html,xml}",
       "./exampleSite/content/**/*.{md,html}",
-      "./assets/**/*.{js,ts,css}",
+      "./assets/**/*.{js,ts}",
+      "./assets/css/main.css", // source only; never scan the generated hestia.css
       "./static/js/**/*.{js,ts}",
     ],
   },
@@ -14,10 +15,12 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "#0f172a",
-          foreground: "#ffffff",
+          DEFAULT: "rgb(var(--hestia-primary) / <alpha-value>)",
+          foreground: "rgb(var(--hestia-primary-foreground) / <alpha-value>)",
         },
-        link: "#3273dc",
+        link: "rgb(var(--hestia-link) / <alpha-value>)",
+        page: "rgb(var(--hestia-background) / <alpha-value>)",
+        footer: "rgb(var(--hestia-footer-background) / <alpha-value>)",
       },
       fontFamily: {
         sans: [
@@ -37,13 +40,13 @@ module.exports = {
           css: {
             "--tw-prose-body": theme("colors.slate.900"),
             "--tw-prose-headings": theme("colors.slate.900"),
-            "--tw-prose-links": theme("colors.link"),
+            "--tw-prose-links": "rgb(var(--hestia-link))",
             "--tw-prose-bold": theme("colors.slate.900"),
             "--tw-prose-counters": theme("colors.slate.500"),
             "--tw-prose-bullets": theme("colors.slate.400"),
             "--tw-prose-hr": theme("colors.slate.200"),
             "--tw-prose-quotes": theme("colors.slate.900"),
-            "--tw-prose-quote-borders": theme("colors.primary.DEFAULT"),
+            "--tw-prose-quote-borders": "rgb(var(--hestia-primary))",
             "--tw-prose-captions": theme("colors.slate.500"),
             "--tw-prose-code": theme("colors.slate.800"),
             "--tw-prose-pre-code": theme("colors.slate.800"),

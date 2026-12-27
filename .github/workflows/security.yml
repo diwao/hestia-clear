@@ -62,5 +62,6 @@ jobs:
           echo "${RUNNER_TEMP}/hugo-bin" >> "$GITHUB_PATH"
       - run: hugo version
       - run: npm ci --ignore-scripts --no-audit
+      - run: npm run css:check
       - run: npm run build -- --ignoreCache
-      - run: node --test scripts/hugo-security.test.mjs
+      - run: npm test

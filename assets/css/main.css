@@ -3,8 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --hestia-primary: 15 23 42;
+    --hestia-primary-foreground: 255 255 255;
+    --hestia-link: 50 115 220;
+    --hestia-background: 255 255 255;
+    --hestia-footer-background: 15 23 42;
+  }
+
   body {
-    @apply min-h-screen bg-white font-sans text-slate-800 antialiased;
+    @apply min-h-screen bg-page font-sans text-slate-800 antialiased;
   }
 
   a {
@@ -45,6 +53,24 @@
     @apply mt-4 text-lg text-slate-500;
   }
 
+  .site-nav {
+    @apply mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 text-sm font-medium;
+  }
+
+  .site-nav a {
+    @apply inline-block border-b-2 border-transparent py-2 text-slate-600;
+  }
+
+  .site-nav a[aria-current="page"] {
+    @apply border-primary text-primary;
+  }
+
+  .site-nav a:focus-visible,
+  .post-meta a:focus-visible,
+  .taxonomy-list a:focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-2 outline-link;
+  }
+
   .search {
     @apply mx-auto mt-10 w-full max-w-5xl px-4 sm:px-6 lg:px-8;
   }
@@ -53,7 +79,7 @@
     @apply px-4 sm:px-6 lg:px-8;
   }
 
-  .articles h2 {
+  .articles__heading {
     @apply mb-8 text-2xl font-semibold text-slate-800;
   }
 
@@ -74,7 +100,55 @@
   }
 
   .post-item__date {
-    @apply shrink-0 font-mono text-sm text-slate-400;
+    @apply shrink-0 font-mono text-sm text-slate-600;
+  }
+
+  .post-item__body {
+    @apply min-w-0 flex-1;
+  }
+
+  .post-meta {
+    @apply mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm;
+  }
+
+  .post-meta ul {
+    @apply flex flex-wrap items-baseline gap-x-3 gap-y-1;
+  }
+
+  .post-meta li {
+    @apply max-w-full break-words;
+  }
+
+  .post-meta__categories a {
+    @apply font-medium text-slate-700 hover:underline;
+  }
+
+  .post-meta__tags a {
+    @apply text-slate-500 hover:text-primary hover:underline;
+  }
+
+  .post > .post-meta {
+    @apply justify-end;
+  }
+
+  .taxonomy-list {
+    @apply grid grid-cols-1 gap-x-8 sm:grid-cols-2;
+  }
+
+  .taxonomy-list a {
+    @apply flex items-baseline justify-between gap-4 border-b border-slate-200 py-4 font-medium text-slate-800 hover:text-primary;
+  }
+
+  .taxonomy-list a > span:first-child {
+    @apply min-w-0 break-words;
+  }
+
+  .taxonomy-list__count {
+    @apply shrink-0 rounded-full bg-slate-100 px-3 py-1 text-sm font-medium tabular-nums text-slate-600;
+  }
+
+  .list-empty {
+    @apply text-slate-600;
   }
 
   .post-item__link {
@@ -98,7 +172,7 @@
   }
 
   .footer {
-    @apply mt-16 bg-slate-900 py-12 text-center text-slate-100;
+    @apply mt-16 bg-footer py-12 text-center text-slate-100;
   }
 
   .footer small {
@@ -138,19 +212,15 @@
   }
 
   .author__links {
-    @apply mt-4 flex items-center gap-3;
+    @apply mt-4 flex flex-wrap items-center gap-3;
   }
 
   .author__links a {
-    @apply text-white;
+    @apply inline-block rounded-full border border-slate-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
   }
 
-  .author__links li {
-    @apply h-12 w-12;
-  }
-
-  .author__links svg {
-    @apply h-full w-full transition-transform duration-500 ease-out;
+  .footer > .author > nav .author__links {
+    @apply mt-0;
   }
 
   .post {
@@ -167,6 +237,20 @@
 
   .post-content {
     @apply prose mt-8 max-w-none;
+  }
+
+  .post-content .table-scroll {
+    @apply my-8 max-w-full overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link;
+  }
+
+  .post-content .table-scroll table {
+    @apply my-0 min-w-full;
+    width: max-content;
+  }
+
+  .post-content .table-scroll th,
+  .post-content .table-scroll td {
+    @apply max-w-xs break-words;
   }
 
   .post-content pre {
@@ -211,7 +295,7 @@
   }
 
   .post-nav-label {
-    @apply text-xs font-semibold uppercase tracking-wide text-slate-400;
+    @apply text-xs font-semibold uppercase tracking-wide text-slate-600;
   }
 
   .post-nav-title {
@@ -235,6 +319,6 @@
   }
 
   .post-nav-back .button-link {
-    @apply inline-flex items-center rounded-full bg-primary px-6 py-2 text-sm font-semibold text-white shadow transition hover:bg-primary/90 hover:text-white/90;
+    @apply inline-flex items-center rounded-full bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground shadow transition hover:bg-primary/90 hover:text-primary-foreground/90;
   }
 }

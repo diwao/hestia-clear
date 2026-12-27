@@ -1,5 +1,5 @@
 baseURL = "http://localhost:1313/"
-title = "Hestia Clear Demo"
+title = "Hestia Clear"
 locale = "en-US"
 defaultContentLanguage = "en"
 theme = "hestia-clear"
@@ -8,17 +8,23 @@ theme = "hestia-clear"
   pagerSize = 12
 
 [params]
-  description = "A clean, minimal Hugo blog theme built with Tailwind CSS and Hugo Pipes."
+  description = "A minimal Hugo theme for personal blogs and technical writing."
   keywords = "hugo, theme, blog, tailwind, minimal"
   localeOgp = "en_US"
-  github = "diwao"
-  twitter = "_diwao"
-  facebook = "diwao"
+  favicon = "image/theme/favicon.svg"
 
 [params.author]
-  name = "Hestia Clear"
-  profile = "A sample author profile for previewing the theme footer, avatar, and social links."
-  image = "image/theme/author.png"
+  name = "Sample Author"
+  profile = "A sample profile for Hestia Clear. Write about the things you make, learn, and discover."
+  image = "image/demo-author.svg"
+
+[[params.socialLinks]]
+  label = "Theme repository"
+  url = "https://github.com/diwao/hestia-clear"
+
+[[params.socialLinks]]
+  label = "Hugo documentation"
+  url = "https://gohugo.io/"
 
 [markup]
   [markup.highlight]
@@ -27,8 +33,3 @@ theme = "hestia-clear"
     lineNos = false
     noClasses = false
     style = "github"
-
-[security]
-  [security.node.permissions]
-    # Tailwind scans these theme directories outside the example site's root.
-    allowRead = [".", "../layouts", "../static/js"]
