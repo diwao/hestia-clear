@@ -28,3 +28,11 @@ other = "前の記事"
 other = "次の記事"
 [backToPosts]
 other = "記事一覧へ戻る"
+[author]
+other = "著者"
+[socialLinks]
+other = "SNS・関連リンク"
+[notFoundTitle]
+other = "404 ページが見つかりません。"
+[notFoundMessage]
+other = "お探しのページが見つかりませんでした。URLを確認して、もう一度お試しください。"
