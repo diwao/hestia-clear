@@ -39,7 +39,7 @@ the theme through Hugo Modules does not apply this setting automatically.
 {
   "overrides": {
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "^6.1.5"
+      "postcss-selector-parser": "^6.1.6"
     }
   }
 }
