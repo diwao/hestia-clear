@@ -1,6 +1,6 @@
 {
   "name": "hestia-clear",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A clean, minimal Hugo blog theme built with Tailwind CSS.",
   "engines": {
     "node": ">=24.22.1 <25"

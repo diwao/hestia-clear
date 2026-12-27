@@ -1,11 +1,29 @@
-# hestia-clear
+# Hestia Clear
 
-Hestia Clear is a clean, minimal Hugo blog theme with a precompiled stylesheet and Hugo-powered syntax highlighting.
+Hestia Clear is a minimal, responsive Hugo theme for personal blogs and
+technical writing. Its stylesheet is ready to use with Hugo alone.
+
+[Live demo](https://diwao.github.io/hestia-clear/) · [日本語](https://github.com/diwao/hestia-clear/blob/main/README.ja.md) · [Releases](https://github.com/diwao/hestia-clear/releases)
+
+![Hestia Clear article list](https://raw.githubusercontent.com/diwao/hestia-clear/main/images/screenshot.jpg)
+
+## Features
+
+- Responsive, typography-focused article lists and reading pages
+- Precompiled CSS; no Node.js or Tailwind build required to use the theme
+- Categories, tags, pagination, and previous/next article links
+- Full-text RSS with absolute links and image URLs
+- Light Chroma syntax highlighting and horizontally scrollable Markdown tables
+- English and Japanese interface translations
+- Optional profile, social links, favicon, social sharing metadata and analytics
+- Plain CSS customization without rebuilding the theme
+
+![Hestia Clear code article](https://raw.githubusercontent.com/diwao/hestia-clear/main/images/article.jpg)
 
 ## Requirements
 
 - Hugo v0.168.0 or later
-- Go and Git only if using Hugo Modules (not required for local theme installation)
+- Go 1.26 or later and Git only if using Hugo Modules (not required for local theme installation)
 
 Hugo v0.168.0 is the minimum supported version for security fixes. Keep Hugo up
 to date with security releases.
@@ -32,13 +50,34 @@ Fetch a release with `hugo mod get github.com/diwao/hestia-clear@<version>`
 
 ### Local theme directory
 
-Copy or clone the theme into `themes/hestia-clear/`, then set:
+Create a new site (skip this step for an existing site), then install the
+theme into the site's `themes/hestia-clear/` directory:
 
-```toml
-theme = "hestia-clear"
+```sh
+hugo new site my-blog
+cd my-blog
+git clone --branch v0.2.0 https://github.com/diwao/hestia-clear.git themes/hestia-clear
 ```
 
-Run `hugo server` or `hugo`. No frontend dependencies or PostCSS
+Update your site's `hugo.toml`:
+
+```toml
+baseURL = "https://example.org/"
+title = "My Blog"
+theme = "hestia-clear"
+defaultContentLanguage = "en"
+mainSections = ["posts"]
+```
+
+Create your first article and preview it:
+
+```sh
+hugo new content posts/hello.md
+hugo server -D
+```
+
+Set `draft = false` in the article's front matter before publishing.
+Run `hugo --minify` to generate the static site. No frontend dependencies or PostCSS
 configuration are necessary. The `exampleSite/hugo.toml` includes sample
 configuration for the theme.
 
@@ -85,6 +124,19 @@ source, run `npm run css:watch` in a second terminal.
 
 The lockfile and npm overrides are for contributors, not consuming sites.
 Tailwind v3 is retained deliberately for compatibility in this release.
+
+## Demo site
+
+The `exampleSite` directory is the source of the public demo. From a checkout
+named `hestia-clear`, run the following with Hugo installed (no npm install):
+
+```sh
+hugo server --source exampleSite --themesDir ../..
+```
+
+GitHub Actions builds the demo using the pinned, checksum-verified Hugo
+release. Pull requests build only; deployments run on `main` once GitHub Pages
+is configured to use GitHub Actions as its publishing source.
 
 ## Continuous security checks
 
