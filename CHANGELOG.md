@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0
 
 ### Added
 - Distributable precompiled stylesheet, with production minification and fingerprinting.
@@ -10,6 +10,10 @@
 - Keyboard-scrollable Markdown tables, improved text contrast and heading hierarchy.
 - Default light Chroma highlighting for fenced code blocks.
 - GitHub Pages demo, screenshots and bilingual installation documentation.
+
+### Maintenance
+- Updated development tooling: PostCSS 8.5.35, Autoprefixer 10.7.1, PostCSS CLI 12.0.0 and GitHub Actions setup-node 7.2.0.
+- Updated the Tailwind Typography selector parser dependency to 6.1.6 to address a security advisory.
 
 ### Compatibility and upgrade notes
 - Minimum Hugo version: 0.168.0. Node.js is required only to develop the theme, not to use it.
