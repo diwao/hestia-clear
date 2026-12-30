@@ -38,3 +38,14 @@ other = "404 ページが見つかりません。"
 other = "お探しのページが見つかりませんでした。URLを確認して、もう一度お試しください。"
 [scrollableTable]
 other = "横にスクロールできる表"
+
+[themeToggle]
+other = "カラーテーマ"
+[themeSystem]
+other = "システム設定"
+[themeLight]
+other = "ライト"
+[themeDark]
+other = "ダーク"
+[themeLabel]
+other = "テーマ: {current}。{next}に切り替える"

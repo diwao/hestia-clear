@@ -1,0 +1,55 @@
+/* Loaded only while dark mode is active. Custom CSS still loads last. */
+:root {
+  color-scheme: dark;
+  --hestia-primary: 219 225 233;
+  --hestia-primary-foreground: 25 27 31;
+  --hestia-link: 133 185 250;
+  --hestia-background: 25 27 31;
+  --hestia-footer-background: 19 21 25;
+}
+body { color: #d7dbe1; }
+.site-title, .post-item__title, .post__title { color: #eef0f3; }
+.site-desc, .post-item__date, .post__date { color: #a4abb6; }
+.site-nav a { color: #b7bec8; }
+.site-nav a[aria-current="page"] { color: rgb(var(--hestia-primary)); border-color: rgb(var(--hestia-primary)); }
+.articles__heading, .post { color: #e4e7eb; }
+.post-item, .post-nav a, .taxonomy-list a, .pagination__link { border-color: #383c44; }
+.post-meta__categories a, .taxonomy-list a { color: #cbd0d8; }
+.post-meta__tags a, .list-empty, .pagination, .pagination__link,
+.pagination__current, .post-nav-label { color: #a4abb6; }
+.taxonomy-list__count { background: #2b3038; color: #cbd0d8; }
+.post-meta__tags a:hover, .post-item__link:hover .post-item__title,
+.taxonomy-list a:hover, .pagination__link:hover, .post-nav a:hover { color: rgb(var(--hestia-primary)); }
+.post-nav a, .post-nav-title { color: #cbd0d8; }
+.post-nav-back .button-link { color: rgb(var(--hestia-primary-foreground)); }
+.post-hr { background: #383c44; }
+
+.post-content {
+  --tw-prose-body: #d7dbe1;
+  --tw-prose-headings: #eef0f3;
+  --tw-prose-lead: #b7bec8;
+  --tw-prose-links: rgb(var(--hestia-link));
+  --tw-prose-bold: #eef0f3;
+  --tw-prose-counters: #a4abb6;
+  --tw-prose-bullets: #8b929e;
+  --tw-prose-hr: #383c44;
+  --tw-prose-quotes: #d7dbe1;
+  --tw-prose-quote-borders: #666e7a;
+  --tw-prose-captions: #a4abb6;
+  --tw-prose-code: #e8ecf2;
+  --tw-prose-pre-code: #e6edf3;
+  --tw-prose-pre-bg: #0d1117;
+  --tw-prose-th-borders: #515762;
+  --tw-prose-td-borders: #383c44;
+}
+.post-content :not(pre) > code { background: #2b3038; color: #e8ecf2; }
+.post-content pre { border-color: #383c44; background: #0d1117; color: #e6edf3; box-shadow: none; }
+.post-content pre code { background: transparent; color: inherit; }
+.post-content blockquote { background: #24272d; color: #d7dbe1; border-color: #737b87; }
+.footer { color: #cbd0d8; border-top: 1px solid #30343a; }
+.author__heading { color: #a4abb6; }
+.author__info h3 { color: #eef0f3; }
+.author__info p { color: #b7bec8; }
+.author__links a { color: #d7dbe1; border-color: #5a626e; }
+.theme-toggle { color: #e2e6ed; border-color: #464b54; }
+.theme-toggle:hover { border-color: currentColor; }

@@ -14,7 +14,8 @@ technical writing. Its stylesheet is ready to use with Hugo alone.
 - Categories, tags, pagination, and previous/next article links
 - Full-text RSS with absolute links and image URLs
 - Native lazy loading for Markdown images, with intrinsic dimensions when available
-- Light Chroma syntax highlighting and horizontally scrollable Markdown tables
+- System-aware light and dark modes with a persistent theme switcher
+- Light and dark GitHub-style Chroma highlighting and horizontally scrollable Markdown tables
 - English and Japanese interface translations
 - Optional profile, social links, favicon, social sharing metadata and analytics
 - Plain CSS customization without rebuilding the theme
@@ -92,6 +93,22 @@ does not scan consumer Markdown or templates for Tailwind utilities; move any
 site-specific styles into `assets/css/custom.css` or a separate stylesheet.
 Check existing content and overrides before deploying.
 
+## Color mode
+
+The site follows the operating system's color preference by default. The
+small icon in the header cycles through the opposite palette, the explicit
+OS-matching palette, and System (monitor icon). Manual choices are stored
+locally in the visitor's browser and applied before rendering the page.
+System mode follows OS changes automatically, even with JavaScript disabled
+(the switcher itself is then hidden).
+
+To keep the site light and hide the switcher:
+
+```toml
+[params]
+disableDarkMode = true
+```
+
 ## Image loading
 
 The first Markdown image in each article loads normally; later images use native
@@ -166,7 +183,7 @@ The `Security and build` GitHub Actions workflow runs on pull requests and
 pushes to `dev` and `main`, on manual dispatch, and every Monday at 09:00 JST.
 It installs the Node.js version from `.nvmrc`, runs a full npm dependency audit
 (including development dependencies), and independently checks generated CSS freshness, builds the example site,
-and runs distribution, RSS, accessible markup and XSS regression tests with Hugo v0.168.0. Any reported npm
+and runs distribution, RSS, color-mode, accessible markup and XSS regression tests with Hugo v0.168.0. Any reported npm
 vulnerability fails the audit job. Install scripts are disabled during CI installs.
 
 Pull requests run with a read-only repository token, without persisted Git
@@ -236,8 +253,9 @@ RSS template can override the theme template.
 - Contributors can adjust Tailwind settings or component styles in `assets/css/main.css` and regenerate the distributed stylesheet.
 ### Syntax highlighting
 
-Fenced Markdown code blocks use the bundled light GitHub-style Chroma
-stylesheet by default, without needing to configure the consuming site.
+Fenced Markdown code blocks use the bundled GitHub-style light palette and
+Hugo's generated GitHub Dark palette by default. Only the current palette's
+stylesheet applies, so no JavaScript syntax highlighter is required.
 To use Hugo's own highlighting configuration instead, opt in:
 
 ```toml
@@ -249,9 +267,10 @@ noClasses = true
 style = "monokai"
 ```
 
-When using `noClasses = false`, the bundled stylesheet supplies the colors;
-override `static/css/chroma.css` in the consuming site to use a different
-class-based color scheme. Consumers can also override the render hook.
+When opting into custom Hugo settings, the theme no longer switches the
+Chroma palette automatically. Inline colors work as before; for class-based
+colors (`noClasses = false`), override `static/css/chroma.css` in the consuming
+site with the desired stylesheet. Consumers can also override the render hook.
 
 ### Optional site settings
 
@@ -314,7 +333,11 @@ Set the following CSS custom properties in your site's
 These control the accent/navigation/button color, button text, links, page
 background, and footer background respectively. Other shades and code syntax
 colors can be overridden with ordinary CSS; keep sufficient contrast when
-customizing. The defaults preserve the original light palette.
+customizing. The defaults preserve the original light palette. Unscoped custom
+properties override both modes. To customize only the selected dark palette,
+use `:root[data-color-theme="dark"]` in your custom stylesheet (for visitors
+with JavaScript enabled); use a matching `prefers-color-scheme` media query
+for a no-JavaScript fallback.
 
 ### Upgrading from the personal-image defaults
 

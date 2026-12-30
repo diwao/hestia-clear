@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- System-aware light/dark color modes, an accessible header switcher with persistent choices, matching GitHub Dark syntax highlighting, and an optional light-only setting.
 - Native lazy loading for Markdown images after the first image in each article, with intrinsic dimensions for recognized local raster images and an optional site-wide opt-out.
 
 ## 0.2.0

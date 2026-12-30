@@ -62,7 +62,27 @@
   {{ else }}
   <link rel="stylesheet" href="{{ $tailwind.RelPermalink }}" />
   {{ end }}
+  {{ if .Site.Params.disableDarkMode }}
   <link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}" />
+  {{ else }}
+  {{- /* Keep the color stylesheets mutually exclusive. Unset tokens in one
+         Chroma palette must not inherit colors from the other palette. */ -}}
+  {{ $toggle := resources.Get "css/theme-toggle.css" | minify | fingerprint "sha384" }}
+  {{ $dark := resources.Get "css/theme-dark.css" | minify | fingerprint "sha384" }}
+  <link rel="stylesheet" href="{{ $toggle.RelPermalink }}" integrity="{{ $toggle.Data.Integrity }}" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{{ $dark.RelPermalink }}" integrity="{{ $dark.Data.Integrity }}" crossorigin="anonymous" media="(prefers-color-scheme: dark)" data-hestia-dark />
+  {{ if .Site.Params.useHugoHighlightSettings }}
+  <link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}" />
+  {{ else }}
+  <link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}" media="not (prefers-color-scheme: dark)" data-hestia-light />
+  {{ $chromaDark := css.ChromaStyles (dict "style" "github" "mode" "dark" "targetPath" "css/chroma-dark.css") | minify | fingerprint "sha384" }}
+  <link rel="stylesheet" href="{{ $chromaDark.RelPermalink }}" integrity="{{ $chromaDark.Data.Integrity }}" crossorigin="anonymous" media="(prefers-color-scheme: dark)" data-hestia-dark />
+  {{ end }}
+  {{- /* Run before the body is painted. The media attributes also follow
+         the OS preference if scripting is unavailable. */ -}}
+  {{ $theme := resources.Get "js/theme.js" | minify | fingerprint "sha384" }}
+  <script src="{{ $theme.RelPermalink }}" integrity="{{ $theme.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{ end }}
   {{ with resources.Get "css/custom.css" }}
     {{ if hugo.IsProduction }}
       {{ $custom := . | minify | fingerprint "sha384" }}
