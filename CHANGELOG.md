@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Native lazy loading for Markdown images after the first image in each article, with intrinsic dimensions for recognized local raster images and an optional site-wide opt-out.
+
 ## 0.2.0
 
 ### Added
