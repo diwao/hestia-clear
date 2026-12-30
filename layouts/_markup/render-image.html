@@ -1,0 +1,50 @@
+{{- /* Preserve Hugo's embedded image hook's page/global resource resolution.
+     Add native loading hints and intrinsic dimensions when available locally. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- if and (not $u.IsAbs) (not $u.Host) -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery -}}{{- $src = printf "%s?%s" $src . -}}{{- end -}}
+    {{- with $u.Fragment -}}{{- $src = printf "%s#%s" $src . -}}{{- end -}}
+    {{- if eq .ResourceType "image" -}}
+      {{- $dimensions := try (dict "width" .Width "height" .Height) -}}
+      {{- if not $dimensions.Err -}}
+        {{- $width = $dimensions.Value.width -}}
+        {{- $height = $dimensions.Value.height -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- if and (strings.HasPrefix $u.Path "/") (not (in $u.Path "\\")) (not (in (split $u.Path "/") "..")) -}}
+      {{- /* Root-relative images in the consuming site's conventional static directory.
+           Custom mounts, missing files and unsupported formats fall back gracefully. */ -}}
+      {{- $file := path.Join "static" (strings.TrimPrefix "/" $u.Path) -}}
+      {{- if and (in (slice ".avif" ".bmp" ".gif" ".jpeg" ".jpg" ".png" ".tif" ".tiff" ".webp") (lower (path.Ext $file))) (fileExists $file) -}}
+        {{- $dimensions := try (images.Config $file) -}}
+        {{- if not $dimensions.Err -}}
+          {{- $width = $dimensions.Value.Width -}}
+          {{- $height = $dimensions.Value.Height -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $loading := "eager" -}}
+{{- if and (gt .Ordinal 0) (not site.Params.disableImageLazyLoading) -}}
+  {{- $loading = "lazy" -}}
+{{- end -}}
+{{- if in (slice "eager" "lazy") .Attributes.loading -}}
+  {{- $loading = .Attributes.loading -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="{{ $loading }}"
+  {{- with .Title }} title="{{ . }}"{{- end -}}
+  {{- if and (gt $width 0) (gt $height 0) (not .Attributes.width) (not .Attributes.height) }} width="{{ $width }}" height="{{ $height }}"{{- end -}}
+  {{- range $k, $v := .Attributes -}}
+    {{- if and $v (not (in (slice "src" "alt" "title" "loading") (lower $k))) (not (strings.HasPrefix (lower $k) "on")) (findRE `^[a-zA-Z_:][-a-zA-Z0-9_:.]*$` $k) -}}
+      {{- printf " %s=%q" $k ($v | transform.HTMLEscape) | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}

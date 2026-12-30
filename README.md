@@ -13,6 +13,7 @@ technical writing. Its stylesheet is ready to use with Hugo alone.
 - Precompiled CSS; no Node.js or Tailwind build required to use the theme
 - Categories, tags, pagination, and previous/next article links
 - Full-text RSS with absolute links and image URLs
+- Native lazy loading for Markdown images, with intrinsic dimensions when available
 - Light Chroma syntax highlighting and horizontally scrollable Markdown tables
 - English and Japanese interface translations
 - Optional profile, social links, favicon, social sharing metadata and analytics
@@ -90,6 +91,27 @@ the old configuration until the old theme is no longer in use. The new theme
 does not scan consumer Markdown or templates for Tailwind utilities; move any
 site-specific styles into `assets/css/custom.css` or a separate stylesheet.
 Check existing content and overrides before deploying.
+
+## Image loading
+
+The first Markdown image in each article loads normally; later images use native
+browser lazy loading. No JavaScript or changes to existing Markdown are required.
+For supported local raster images (page resources, global assets, and root-relative
+files in the conventional `static/` directory), the theme adds intrinsic width
+and height to reserve space before the image loads. External images, missing
+files, and unsupported formats keep their original URL without guessed dimensions.
+Images are not resized or converted, and RSS continues to use real image URLs.
+
+To turn off automatic lazy loading for the whole site, set:
+
+```toml
+[params]
+disableImageLazyLoading = true
+```
+
+Where Hugo's Markdown block attributes are enabled, explicit `loading="eager"`
+or `loading="lazy"` and dimensions are respected for individual images. Raw HTML
+images and custom shortcodes are not changed by the Markdown image hook.
 
 ## Development
 

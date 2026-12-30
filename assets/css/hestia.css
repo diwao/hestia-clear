@@ -2245,6 +2245,9 @@ video {
   background-color: rgb(var(--hestia-primary) / 0.9);
   color: rgb(var(--hestia-primary-foreground) / 0.9);
 }
+.static {
+  position: static;
+}
 .mx-auto {
   margin-left: auto;
   margin-right: auto;
