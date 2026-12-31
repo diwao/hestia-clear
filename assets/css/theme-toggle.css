@@ -1,0 +1,29 @@
+/* The toggle is positioned without changing the existing navigation layout. */
+:root { color-scheme: light; }
+.header { position: relative; }
+
+.theme-toggle {
+  position: absolute;
+  top: 40px;
+  inset-inline-end: max(24px, calc((100% - 960px) / 2));
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+}
+.theme-toggle[hidden], .theme-toggle svg[hidden] { display: none; }
+.theme-toggle:hover { border-color: currentColor; }
+.theme-toggle:focus-visible { outline: 2px solid rgb(var(--hestia-link)); outline-offset: 4px; }
+
+@media (min-width: 641px) {
+  .header:has(.theme-toggle:not([hidden])) .site-title { padding-inline: 64px; }
+}
+@media (max-width: 640px) {
+  .theme-toggle { position: static; width: 36px; height: 36px; flex: none; }
+  .theme-toggle svg { width: 16px; height: 16px; }
+}

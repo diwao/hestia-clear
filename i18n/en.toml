@@ -38,3 +38,14 @@ other = "404 Page not found."
 other = "The page you are looking for could not be found. Please check the URL and try again."
 [scrollableTable]
 other = "Scrollable table"
+
+[themeToggle]
+other = "Color theme"
+[themeSystem]
+other = "System"
+[themeLight]
+other = "Light"
+[themeDark]
+other = "Dark"
+[themeLabel]
+other = "Theme: {current}. Switch to {next}"
